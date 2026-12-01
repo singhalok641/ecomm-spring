@@ -41,4 +41,11 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
                                                @Param("maxPrice") BigDecimal maxPrice,
                                                @Param("state") State state, Pageable pageable);
 
+    @EntityGraph(attributePaths = "category")
+    @Query("select p from Product p where p.state = :state "
+            + "and (:word is null or p.name like :word or p.description like :word) "
+            + "and (:maxPrice is null or p.price <= :maxPrice)")
+    Page<Product> search(State state, String word, BigDecimal maxPrice, Pageable pageable);
+
+    // "%mascara%"
 }

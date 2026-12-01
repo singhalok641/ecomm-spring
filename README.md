@@ -7,18 +7,18 @@ ShopNest is a Spring Boot REST API for managing products and categories in MySQL
 1. Install Java 17 or later and start MySQL. Create the database used by the default configuration:
 
    ```sql
-   CREATE DATABASE productcatalogservicetest;
+   CREATE DATABASE productcatalogservice;
    ```
 
-2. Configure the datasource in `src/main/resources/application.properties` or override its Spring properties for your environment. The development defaults connect as MySQL `root` and enable Hibernate schema updates and SQL logging.
-3. Copy `.env.example` to `.env` and set `GROQ_API_KEY`. The application loads this file automatically; it is gitignored. Set `AUTH_SERVICE_URL` if the authentication service is not at `http://localhost:8081`.
+2. Configure the datasource in `src/main/resources/application.properties` or override its Spring properties for your environment. The default configuration connects as MySQL `productcatalogservice_user`, runs Flyway migrations, and validates the schema with Hibernate.
+3. Create `.env` from `.env.example` if needed, then set `GROQ_API_KEY` and `DB_PASSWORD`. Use the MySQL password for `productcatalogservice_user`. The application automatically loads the gitignored `.env` file. Set `AUTH_SERVICE_URL` if the authentication service is at a different address from `http://localhost:8081`.
 4. Start the application using the Maven wrapper:
 
    ```sh
    ./mvnw spring-boot:run
    ```
 
-The API listens on port 8080 by default. For the `prod` profile, set `DB_PASSWORD` and configure a MySQL `shopnest_app` user; Hibernate validates the existing schema rather than updating it. Activate the profile with `SPRING_PROFILES_ACTIVE=prod`.
+The API listens on port 8080 by default.
 
 ## API
 
