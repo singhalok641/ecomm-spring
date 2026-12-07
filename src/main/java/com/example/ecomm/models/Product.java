@@ -2,6 +2,8 @@ package com.example.ecomm.models;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 
@@ -20,6 +22,8 @@ public class Product extends BaseModel{
     private String imageUrl;
     @ManyToOne(fetch = FetchType.LAZY)
     private Category category;
+    @JdbcTypeCode(SqlTypes.LONGVARCHAR)
+    private String embedding;
 }
 
 // MODIFY COLUMN id binary(16) ->
