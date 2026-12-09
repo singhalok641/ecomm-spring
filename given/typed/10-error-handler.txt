@@ -1,0 +1,9 @@
+public class CacheConfig implements CachingConfigurer {
+
+    // ... the other method stays as it is
+
+    @Override
+    public CacheErrorHandler errorHandler() {
+        return new LoggingCacheErrorHandler();
+    }
+}

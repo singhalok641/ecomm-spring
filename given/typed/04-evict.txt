@@ -1,0 +1,1 @@
+@CacheEvict(cacheNames = "product", key = "#id")

@@ -8,6 +8,7 @@ import com.example.ecomm.mappers.ProductMapper;
 import com.example.ecomm.models.Product;
 import com.example.ecomm.services.IProductService;
 import com.example.ecomm.services.PitchService;
+import com.example.ecomm.services.ProductReader;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -25,15 +26,18 @@ public class ProductController {
     private final IProductService supplierService;
     private final PitchService pitchService;
     private final ProductMapper productMapper;
+    private final ProductReader productReader;
 
     public ProductController(@Qualifier("storageProductService") IProductService productService,
                              @Qualifier("dummyJsonProductService") IProductService supplierService,
                              PitchService pitchService,
-                             ProductMapper productMapper) {
+                             ProductMapper productMapper,
+                             ProductReader productReader) {
         this.productService = productService;
         this.supplierService = supplierService;
         this.pitchService = pitchService;
         this.productMapper = productMapper;
+        this.productReader = productReader;
     }
 
     @GetMapping("/products")
@@ -49,11 +53,17 @@ public class ProductController {
 
     @GetMapping("/products/{id}")
     public ResponseEntity<ProductDto> getProductById(@PathVariable("id") UUID id) {
-        Product product = productService.getProductById(id);
-        if (product == null) {
+//        Product product = productService.getProductById(id);
+//        if (product == null) {
+//            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+//        }
+//        return new ResponseEntity<>(productMapper.toDto(product), HttpStatus.OK);
+        ProductDto dto = productReader.read(id);
+        if (dto == null) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-        return new ResponseEntity<>(productMapper.toDto(product), HttpStatus.OK);
+
+        return new ResponseEntity<>(dto, HttpStatus.OK);
     }
 
     @PostMapping("/products")

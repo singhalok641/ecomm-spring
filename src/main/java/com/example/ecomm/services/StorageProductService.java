@@ -7,6 +7,7 @@ import com.example.ecomm.models.Product;
 import com.example.ecomm.models.State;
 import com.example.ecomm.repository.CategoryRepository;
 import com.example.ecomm.repository.ProductRepository;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -61,6 +62,7 @@ public class StorageProductService implements IProductService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "product", key = "#id")
     public Product createProduct(Product input) {
         input.setId(null);
         input.setCategory(findOrCreateCategory(input.getCategory()));
@@ -73,6 +75,7 @@ public class StorageProductService implements IProductService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "product", key = "#id")
     public Product replaceProduct(Product input, UUID id) {
         Optional<Product> optionalProduct = productRepository.findByIdAndState(id, State.ACTIVE);
         if (optionalProduct.isEmpty()) {
@@ -88,6 +91,7 @@ public class StorageProductService implements IProductService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "product", key = "#id")
     public Product patchProduct(ProductPatchDto patch, UUID id) {
         Optional<Product> optionalProduct = productRepository.findByIdAndState(id, State.ACTIVE);
         if (optionalProduct.isEmpty()) {
@@ -112,6 +116,7 @@ public class StorageProductService implements IProductService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "product", key = "#id")
     public boolean deleteProduct(UUID id) {
         Optional<Product> optionalProduct = productRepository.findByIdAndState(id, State.ACTIVE);
         if (optionalProduct.isEmpty()) {

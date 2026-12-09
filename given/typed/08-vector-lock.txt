@@ -1,0 +1,7 @@
+boolean mine = store.tryLock(key);
+if (!mine) {
+    saved = store.waitFor(key);
+    if (saved != null) {
+        return EmbeddingClient.toNumbers(saved);
+    }
+}

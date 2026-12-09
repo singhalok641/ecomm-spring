@@ -1,0 +1,4 @@
+@EnableCaching
+@Configuration
+public class CacheConfig {
+}

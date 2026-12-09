@@ -1,0 +1,13 @@
+public ResponseEntity<?> meaning(@RequestParam String query, Authentication authentication,
+                                 HttpServletRequest request) {
+    String who = authentication instanceof JwtAuthenticationToken ? "user:" + authentication.getName()
+            : "ip:" + request.getRemoteAddr();
+    long wait = rateLimiter.secondsToWait(who);
+    if (wait > 0) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .header(HttpHeaders.RETRY_AFTER, String.valueOf(wait))
+                .body(ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS,
+                        "Too many searches. Try again in " + wait + " seconds."));
+    }
+    return ResponseEntity.ok(meaningSearchService.search(query, 5));
+}

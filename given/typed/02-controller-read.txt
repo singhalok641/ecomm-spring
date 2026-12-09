@@ -1,0 +1,6 @@
+ProductDto dto = productReader.read(id);
+if (dto == null) {
+    return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+}
+
+return new ResponseEntity<>(dto, HttpStatus.OK);

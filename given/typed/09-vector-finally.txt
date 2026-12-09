@@ -1,0 +1,7 @@
+try {
+    // ... the three lines, now inside the try
+} finally {
+    if (mine) {
+        store.unlock(key);
+    }
+}

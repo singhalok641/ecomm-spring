@@ -1,0 +1,11 @@
+private float[] vectorOf(String text) {
+    String key = "shopnest:query:" + text.trim().toLowerCase();
+    String saved = store.get(key);
+    if (saved != null) {
+        return EmbeddingClient.toNumbers(saved);
+    }
+    log.info("Asking Gemini for the numbers of: {}", text);
+    float[] query = embeddingClient.embed(List.of(text), "RETRIEVAL_QUERY").get(0);
+    store.save(key, EmbeddingClient.toText(query));
+    return query;
+}

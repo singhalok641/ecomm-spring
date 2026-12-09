@@ -1,0 +1,11 @@
+@Service
+public class ProductReader {
+
+    private final IProductService productService;
+    private final ProductMapper productMapper;
+
+    @Cacheable(cacheNames = "product", key = "#id")
+    public ProductDto read(UUID id) {
+        return productMapper.toDto(productService.getProductById(id));
+    }
+}
